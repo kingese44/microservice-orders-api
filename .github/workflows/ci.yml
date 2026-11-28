@@ -1,11 +1,13 @@
 name: CI
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
 jobs:
-  call-template:
-    uses: kingese44/pipeline-templates/.github/workflows/hello.yml@main
+  build:
+    uses: kingese44/pipeline-templates/.github/workflows/dotnet-container.yml@main
     with:
-      who: orders-api
+      image-name: orders-api

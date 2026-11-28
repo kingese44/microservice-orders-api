@@ -1,0 +1,11 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  call-template:
+    uses: kingese44/pipeline-templates/.github/workflows/hello.yml@main
+    with:
+      who: orders-api

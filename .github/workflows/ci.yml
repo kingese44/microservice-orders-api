@@ -8,17 +8,14 @@ on:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      id-token: write
     uses: kingese44/pipeline-templates/.github/workflows/dotnet-container.yml@main
     with:
       image-name: orders-api
-
-  azure-login:
-    if: github.event_name == 'push'
-    permissions:
-      id-token: write
-      contents: read
-    uses: kingese44/pipeline-templates/.github/workflows/azure-login-test.yml@main
-    with:
+      acr-name: ${{ vars.ACR_NAME }}
+      push-image: ${{ github.event_name == 'push' }}
       azure-client-id: ${{ vars.AZURE_CLIENT_ID }}
       azure-tenant-id: ${{ vars.AZURE_TENANT_ID }}
       azure-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
